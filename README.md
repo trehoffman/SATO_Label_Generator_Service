@@ -1,16 +1,14 @@
 ﻿SATO_Label_Generator_Service
 ==============
 
-NEW: SATO Label Printer Emulator https://trehoffman.github.io/SATO_Label_Generator_Service/
+SATO Label Printer Emulator: https://trehoffman.github.io/SATO_Label_Generator_Service/
 
-C# .NET classes and Javascript/JQuery/AJAX working together to generate Non-Standard labels for SATO Label Printers.
+A static HTML/JavaScript/CSS page that renders SATO printer command (SBPL) label data as a preview in the browser. No server is required; open `index.html` directly or serve the folder from any static host such as GitHub Pages.
 
-Type the printer's shared path or a file path into the input to generate the sample label to that location.  
+## Files
 
-Clarifications:
-
-1.  The location must be on the server that is serving the site or read/write accessible to it. 
-2.  You can specify a filename at the end of the printer string (i.e. \\MACHINE_NAME\LABEL_PRINTER_SHARE\LABEL.TXT)
-3.  If you do not specify a filename at the end of the printer string (i.e. \\MACHINE_NAME\LABEL_PRINTER_SHARE\) it will generate a random filename
-4.  The funky looking yellow label displayed after you successfully print a label is supposed to be a rough estimation of how the physical label should look when printed.  I planned to have a "label creation" page where you could customize labels via GUI, but I ended up not having a need for it so it was never finished.
-  
+- `index.html`: the emulator page
+- `js/sato-label-printer-emulator.js`, `js/sato-label.js`: label parsing and rendering
+- `js/JsBarcode.all.min.js`: barcode rendering library
+- `css/`: page and emulator styles
+- `docs/CL4NX Programming Reference.pdf`: SATO programming reference
