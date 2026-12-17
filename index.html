@@ -1,35 +1,82 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
     <head>
-        <title>SATO Label Printer Emulator</title>
         <meta charset="utf-8">
-        <link rel="stylesheet" href="css/w3.css"/>
-        <link rel="stylesheet" href="css/sato-label-printer-emulator.css"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="color-scheme" content="light dark">
+        <title>SATO Label Printer Emulator</title>
+        <link rel="stylesheet" href="css/sato-label-printer-emulator.css">
     </head>
     <body>
-        <div class="w3-container w3-margin">
-            <h1>SATO Label Printer Emulator</h1>
-        </div>
-        <div class="w3-container w3-margin toolbar">
-            <div class="w3-margin">
-                <input type="radio" name="mode" value="non-standard" class="w3-radio" checked /> Non-Standard
-                <input type="radio" name="mode" value="standard" class="w3-radio" /> Standard
-            </div>
+        <header class="app-header">
             <div>
-                <button type="button" class="helloworld w3-button">Hello World</button>
-                <button type="button" class="initialize w3-button">Clear</button>
-                <button type="button" class="startlabel w3-button">Start Label</button>
-                <button type="button" class="endlabel w3-button">End Label</button>
+                <h1>SATO Label Printer Emulator</h1>
+                <p>Write SBPL label code on the left and see the label a CL4NX printer would print on the right.</p>
             </div>
+            <a class="ref-link" href="docs/CL4NX%20Programming%20Reference.pdf" target="_blank" rel="noopener">CL4NX Programming Reference (PDF)</a>
+        </header>
+
+        <main class="workspace">
+            <section class="pane editor-pane" aria-label="Label code">
+                <div class="toolbar">
+                    <div class="segmented" role="radiogroup" aria-label="Notation">
+                        <span class="segmented-title">Notation</span>
+                        <label><input type="radio" name="mode" value="non-standard" checked><span><code>^A</code> Non-Standard</span></label>
+                        <label><input type="radio" name="mode" value="standard"><span><code>&lt;A&gt;</code> Standard</span></label>
+                    </div>
+                    <select class="examples" aria-label="Load an example label">
+                        <option value="">Load an example&hellip;</option>
+                    </select>
+                    <select class="commands" aria-label="Insert a command">
+                        <option value="">Insert a command&hellip;</option>
+                    </select>
+                </div>
+
+                <div class="editor">
+                    <div class="gutter" aria-hidden="true"></div>
+                    <div class="code-area">
+                        <pre class="highlight" aria-hidden="true"></pre>
+                        <textarea class="display" spellcheck="false" wrap="off" autocomplete="off" autocapitalize="off" aria-label="Label code"></textarea>
+                    </div>
+                </div>
+
+                <div class="hint" aria-live="polite"></div>
+
+                <div class="file-actions">
+                    <button type="button" class="open">Open file&hellip;</button>
+                    <input type="file" class="file-input" accept=".prn,.txt,.sbpl,.lbl,text/plain" hidden>
+                    <button type="button" class="copy">Copy code</button>
+                    <button type="button" class="download">Download code</button>
+                    <button type="button" class="initialize danger">Clear</button>
+                </div>
+
+                <div class="problems" aria-live="polite"></div>
+            </section>
+
+            <section class="pane preview-pane" aria-label="Preview">
+                <div class="preview-toolbar">
+                    <h2>Preview</h2>
+                    <div class="segmented zoom" role="radiogroup" aria-label="Zoom">
+                        <label><input type="radio" name="zoom" value="fit" checked><span>Fit</span></label>
+                        <label><input type="radio" name="zoom" value="0.5"><span>50%</span></label>
+                        <label><input type="radio" name="zoom" value="1"><span>100%</span></label>
+                        <label><input type="radio" name="zoom" value="2"><span>200%</span></label>
+                        <label title="Physical size on screen, using the print head's dots per mm"><input type="radio" name="zoom" value="actual"><span>Actual size</span></label>
+                    </div>
+                </div>
+                <div class="labels"></div>
+            </section>
+        </main>
+
+        <div class="toast" role="status" hidden>
+            <span class="toast-text"></span>
+            <button type="button" class="toast-action"></button>
         </div>
-        <div class="w3-container w3-margin">
-            <textarea class="display w3-input"></textarea>
-        </div>
-        <div class="w3-container w3-margin">
-            <div class="labels"></div>
-        </div>
+
         <script src="js/JsBarcode.all.min.js"></script>
+        <script src="js/sato-barcode.js"></script>
         <script src="js/sato-label.js"></script>
+        <script src="js/sato-command-help.js"></script>
         <script src="js/sato-label-printer-emulator.js"></script>
     </body>
 </html>
